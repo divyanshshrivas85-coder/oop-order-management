@@ -1,3 +1,6 @@
 *.exe
 *.out
+build/
+data/
 orders_log.txt
+imgui.ini

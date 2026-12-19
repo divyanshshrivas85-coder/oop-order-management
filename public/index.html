@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AITR Indore — Smart Order Management System | OOPM Mini Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Institutional Navigation Header -->
+    <header class="topbar glass-card">
+      <div class="brand-cluster">
+        <div class="logo-badge" title="Acropolis Institute of Technology &amp; Research, Indore">
+          <img
+            id="aitrLogoImg"
+            src="assets/acropolis-logo.png"
+            alt="Acropolis Institute of Technology &amp; Research (AITR) Logo"
+            class="aitr-logo-img"
+            onerror="this.style.display='none';document.getElementById('aitrLogoFallback').style.display='block';"
+          />
+          <!-- Inline SVG Crest Fallback -->
+          <svg
+            id="aitrLogoFallback"
+            class="aitr-logo-fallback"
+            style="display:none"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="AITR Crest Fallback"
+          >
+            <ellipse cx="32" cy="32" rx="28" ry="13" transform="rotate(-22 32 32)" stroke="#1E2F7A" stroke-width="2.4"/>
+            <ellipse cx="32" cy="32" rx="27" ry="12" transform="rotate(24 32 32)" stroke="#D92632" stroke-width="2.2"/>
+            <ellipse cx="32" cy="32" rx="26" ry="11" transform="rotate(74 32 32)" stroke="#2695D1" stroke-width="2.6"/>
+            <rect x="21" y="21" width="22" height="5" rx="1.5" fill="#1E2F7A"/>
+            <rect x="24" y="28" width="3.5" height="15" rx="1" fill="#1E2F7A"/>
+            <rect x="30.25" y="28" width="3.5" height="15" rx="1" fill="#1E2F7A"/>
+            <rect x="36.5" y="28" width="3.5" height="15" rx="1" fill="#1E2F7A"/>
+            <circle cx="43.5" cy="26.5" r="4" fill="#D92632"/>
+            <circle cx="43.5" cy="26.5" r="1.8" fill="#FFFFFF"/>
+          </svg>
+        </div>
+
+        <div class="title-block">
+          <h1 class="inst-title">Acropolis Institute of Technology &amp; Research, Indore</h1>
+          <p class="inst-subtitle">
+            <span>Department of CSIT</span>
+            <span class="dot-sep" aria-hidden="true">•</span>
+            <span>OOPM Mini Project <span class="mono-tag">(C++ Backend)</span></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="statusPillBtn" class="status-pill offline" title="Click to retry connecting to C++ HTTP server (localhost:8080)">
+          <span class="status-dot"></span>
+          <span id="statusPillText">Offline Preview</span>
+        </button>
+
+        <button id="syncCsvBtn" class="icon-btn" title="Refresh from C++ Server / Sync CSV">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+          <span>Sync</span>
+        </button>
+
+        <button id="toggleConsoleBtn" class="icon-btn console-toggle-btn" title="Toggle Live C++ OOP Execution Console">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"/>
+            <line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+          <span>OOP Console</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid: Left Content + Right Live OOP Console -->
+    <div class="workspace-layout" id="workspaceLayout">
+      <main class="main-column">
+        <!-- 1. Top KPI Summary Row (4 Animated Stat Cards) -->
+        <section class="kpi-grid" aria-label="Key Performance Indicators">
+          <article class="kpi-card glass-card accent-blue">
+            <div class="kpi-header">
+              <span class="kpi-label">Total Orders</span>
+              <span class="kpi-chip chip-blue">Repository&lt;T&gt;</span>
+            </div>
+            <div class="kpi-value mono" id="kpiTotalOrders">0</div>
+            <div class="kpi-breakdown">
+              <span class="mini-badge std"><strong id="kpiStdCount">0</strong> StandardOrder</span>
+              <span class="mini-badge exp"><strong id="kpiExpCount">0</strong> ExpressOrder</span>
+            </div>
+          </article>
+
+          <article class="kpi-card glass-card accent-emerald">
+            <div class="kpi-header">
+              <span class="kpi-label">Total Revenue (₹)</span>
+              <span class="kpi-chip chip-emerald">virtual calculateTotal()</span>
+            </div>
+            <div class="kpi-value mono" id="kpiTotalRevenue">₹0.00</div>
+            <div class="kpi-subtext" id="kpiDiscountSaved">Discounts applied: ₹0.00</div>
+          </article>
+
+          <article class="kpi-card glass-card accent-sky">
+            <div class="kpi-header">
+              <span class="kpi-label">Active C++ Objects</span>
+              <span class="kpi-chip chip-sky">ctor / ~dtor</span>
+            </div>
+            <div class="kpi-value mono" id="kpiLiveObjects">0</div>
+            <div class="kpi-subtext mono" id="kpiObjectLifecycle">Created: 0 | Destroyed: 0</div>
+          </article>
+
+          <article class="kpi-card glass-card accent-violet">
+            <div class="kpi-header">
+              <span class="kpi-label">OOP Concepts Executed</span>
+              <span class="kpi-chip chip-violet">Live Dispatch</span>
+            </div>
+            <div class="kpi-value mono" id="kpiOopExecuted">0</div>
+            <div class="kpi-subtext" id="kpiOopBreakdown">Poly: 0 • op+: 0 • Tmpl: 0</div>
+          </article>
+        </section>
+
+        <!-- 2. Action Toolbar & Filters -->
+        <section class="toolbar-panel glass-card" aria-label="Order Actions and Filters">
+          <div class="action-buttons">
+            <button id="btnCreateOrder" class="btn btn-primary glow-blue">
+              <span class="btn-icon">+</span> Create New Order
+            </button>
+            <button id="btnMergeOrders" class="btn btn-amber glow-amber">
+              <span class="btn-icon">⊕</span> Merge Two Orders <span class="btn-code">(operator+)</span>
+              <span class="merge-counter" id="mergeCounter">0/2</span>
+            </button>
+            <button id="btnTestException" class="btn btn-danger glow-danger">
+              <span class="btn-icon">⚡</span> Test C++ Exception <span class="btn-code">(try/catch)</span>
+            </button>
+            <button id="btnFriendAudit" class="btn btn-violet">
+              <span class="btn-icon">📄</span> View Friend Audit Report
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search Order ID, customer, item, or promo code..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-pills" role="tablist" aria-label="Filter orders">
+              <button class="pill active" data-filter="All">All</button>
+              <button class="pill" data-filter="StandardOrder">StandardOrder</button>
+              <button class="pill" data-filter="ExpressOrder">ExpressOrder</button>
+              <button class="pill" data-filter="Delivered">Delivered</button>
+              <button class="pill" data-filter="Pending">Pending</button>
+            </div>
+
+            <div class="view-switcher">
+              <button class="view-btn active" id="viewOrdersTab" data-section="orders">Orders</button>
+              <button class="view-btn" id="viewInventoryTab" data-section="inventory">Inventory</button>
+              <button class="view-btn" id="viewCardsToggle" title="Toggle Table vs Card Grid">⊞ Cards</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Interactive Orders Table / Grid -->
+        <section id="ordersSection" class="data-panel glass-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Order Polymorphism Registry</h2>
+              <p class="panel-subtitle">
+                Select any 2 orders to merge with <span class="mono-inline">Order::operator+</span> • Bills dynamically computed via <span class="mono-inline">virtual calculateTotal()</span>
+              </p>
+            </div>
+            <div class="panel-meta">
+              <span class="count-pill mono" id="visibleOrderCount">0 shown</span>
+            </div>
+          </div>
+
+          <!-- Table View -->
+          <div id="ordersTableWrap" class="table-wrap">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th class="col-check">Sel</th>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Order Class</th>
+                  <th>Items</th>
+                  <th class="text-right">Final Amount</th>
+                  <th>Status &amp; ETA</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Card Grid View -->
+          <div id="ordersCardGrid" class="orders-card-grid hidden"></div>
+
+          <div id="emptyOrdersState" class="empty-state hidden">
+            <div class="empty-glyph">∅</div>
+            <h3>No matching orders found</h3>
+            <p>Adjust your search/filter pills or create a new <code>StandardOrder</code> / <code>ExpressOrder</code>.</p>
+          </div>
+        </section>
+
+        <!-- Inventory Section -->
+        <section id="inventorySection" class="data-panel glass-card hidden">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Campus Hardware Inventory <span class="mono-inline">Repository&lt;InventoryItem&gt;</span></h2>
+              <p class="panel-subtitle">Live stock levels validated during order creation (throws <span class="mono-inline">OutOfStockException</span> when exceeded).</p>
+            </div>
+            <span class="count-pill mono" id="inventoryCountPill">0 SKUs</span>
+          </div>
+          <div id="inventoryGrid" class="inventory-grid"></div>
+        </section>
+      </main>
+
+      <!-- 4. Slide-Out / Split "Live C++ OOP Execution Console" -->
+      <aside class="console-drawer glass-card" id="consoleDrawer" aria-label="Live C++ OOP Execution Console">
+        <div class="console-head">
+          <div class="console-title-row">
+            <span class="terminal-lights" aria-hidden="true">
+              <i class="tl-red"></i><i class="tl-amber"></i><i class="tl-green"></i>
+            </span>
+            <h2>Live C++ OOP Console</h2>
+            <span class="live-badge">LIVE</span>
+          </div>
+          <div class="console-head-btns">
+            <button id="btnClearLogs" class="console-mini-btn" title="Clear console output">Clear</button>
+            <button id="btnCloseConsole" class="console-mini-btn close-mobile" title="Close console drawer">✕</button>
+          </div>
+        </div>
+
+        <div class="console-filters" id="consoleFilters">
+          <button class="log-chip active" data-tag="ALL">All</button>
+          <button class="log-chip" data-tag="CONSTRUCTOR">CTOR</button>
+          <button class="log-chip" data-tag="DESTRUCTOR">DTOR</button>
+          <button class="log-chip" data-tag="VIRTUAL DISPATCH">VIRT</button>
+          <button class="log-chip" data-tag="OPERATOR+">OP+</button>
+          <button class="log-chip" data-tag="TEMPLATE<T>">TMPL</button>
+          <button class="log-chip" data-tag="FRIEND">FRIEND</button>
+          <button class="log-chip" data-tag="EXCEPTION">EXCP</button>
+          <button class="log-chip" data-tag="FSTREAM">FILE</button>
+        </div>
+
+        <div class="console-body mono" id="consoleBody" role="log" aria-live="polite"></div>
+
+        <div class="console-footer">
+          <label class="autoscroll-label">
+            <input type="checkbox" id="autoScrollToggle" checked />
+            <span>Auto-scroll</span>
+          </label>
+          <span class="mono console-stats" id="consoleStats">0 events</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Academic Footer Bar -->
+    <footer class="academic-footer glass-card">
+      <div class="footer-left">
+        <span><strong>Submitted By:</strong> <span id="submittedByText" class="editable-meta">[Your Name &amp; Roll No.]</span></span>
+        <span class="footer-sep">|</span>
+        <span><strong>Guided By:</strong> <span id="guidedByText" class="editable-meta">[Faculty Name]</span></span>
+        <button id="editMetaBtn" class="tiny-link-btn" title="Customize student &amp; faculty names">Edit</button>
+      </div>
+      <div class="footer-right mono">
+        AITR Indore • Dept. of CSIT • OOPM (C++ &amp; Vanilla Web)
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal 1: Create New Order (StandardOrder vs ExpressOrder) -->
+  <div class="modal-backdrop hidden" id="createOrderModal" role="dialog" aria-modal="true" aria-labelledby="createOrderTitle">
+    <div class="modal-card glass-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="createOrderTitle">Create New C++ Order Object</h3>
+          <p>Select derived class to observe polymorphic shipping &amp; GST calculation.</p>
+        </div>
+        <button class="modal-close" data-close="createOrderModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="createOrderForm" class="modal-form">
+        <div class="class-selector">
+          <label class="class-option active" data-type="StandardOrder">
+            <input type="radio" name="orderType" value="StandardOrder" checked />
+            <div class="class-option-top">
+              <span class="class-badge std">StandardOrder</span>
+              <span class="mono fee-label">+₹60 shipping</span>
+            </div>
+            <p>5% GST • Surface delivery (4–5 days)</p>
+          </label>
+
+          <label class="class-option" data-type="ExpressOrder">
+            <input type="radio" name="orderType" value="ExpressOrder" />
+            <div class="class-option-top">
+              <span class="class-badge exp">ExpressOrder</span>
+              <span class="mono fee-label">+₹250 priority</span>
+            </div>
+            <p>12% GST • Same-Day / Next-Day Air</p>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="form-field">
+            <span>Customer Name</span>
+            <input type="text" id="orderCustomerInput" value="Aryan Sharma" required maxlength="64" />
+          </label>
+          <label class="form-field">
+            <span>Quantity</span>
+            <input type="number" id="orderQtyInput" value="1" min="1" max="500" required />
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>Select Inventory Item</span>
+          <select id="orderItemSelect"></select>
+        </label>
+
+        <div class="form-row">
+          <label class="form-field">
+            <span>Optional Promo Code</span>
+            <input type="text" id="orderPromoInput" placeholder="e.g. AITR10 or WELCOME200" maxlength="20" />
+          </label>
+          <label class="form-field checkbox-field">
+            <input type="checkbox" id="orderForceInvalid" />
+            <span>Simulate invalid amount (<code>InvalidOrderException</code>)</span>
+          </label>
+        </div>
+
+        <!-- Live Polymorphic Bill Comparison Preview -->
+        <div class="poly-preview-box">
+          <div class="poly-preview-title">
+            <span>⚡ Live Polymorphic Preview</span>
+            <code id="previewSignature">StandardOrder::calculateTotal()</code>
+          </div>
+          <div class="poly-compare-grid">
+            <div class="compare-col" id="compareStdCol">
+              <span class="mini-label">StandardOrder (5% GST + ₹60)</span>
+              <strong class="mono" id="previewStdTotal">₹0.00</strong>
+            </div>
+            <div class="compare-col" id="compareExpCol">
+              <span class="mini-label">ExpressOrder (12% GST + ₹250)</span>
+              <strong class="mono" id="previewExpTotal">₹0.00</strong>
+            </div>
+          </div>
+          <div class="preview-diff mono" id="previewDiffText">Fee difference: ₹0.00</div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="createOrderModal">Cancel</button>
+          <button type="submit" class="btn btn-primary glow-blue" id="submitCreateOrderBtn">Construct Order Object</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Merge Two Orders (operator+) -->
+  <div class="modal-backdrop hidden" id="mergeOrdersModal" role="dialog" aria-modal="true" aria-labelledby="mergeModalTitle">
+    <div class="modal-card glass-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="mergeModalTitle">Merge Two Orders <span class="mono-inline">operator+</span></h3>
+          <p>Invokes overloaded <code>Order::operator+(const Order&amp;)</code> to combine two live objects.</p>
+        </div>
+        <button class="modal-close" data-close="mergeOrdersModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-form">
+        <div class="form-row">
+          <label class="form-field">
+            <span>Operand A (<code>lhs</code>)</span>
+            <select id="mergeSelectA"></select>
+          </label>
+          <label class="form-field">
+            <span>Operand B (<code>rhs</code>)</span>
+            <select id="mergeSelectB"></select>
+          </label>
+        </div>
+
+        <div class="merge-preview-box" id="mergePreviewBox">
+          <div class="merge-equation mono">
+            <span id="mergeEqA">Order A</span>
+            <span class="op-plus">+</span>
+            <span id="mergeEqB">Order B</span>
+            <span class="op-eq">=</span>
+            <span id="mergeEqRes" class="res-pill">Merged Order</span>
+          </div>
+          <p class="merge-note" id="mergeNoteText"></p>
+        </div>
+
+        <label class="checkbox-inline">
+          <input type="checkbox" id="mergeRemoveOriginals" checked />
+          <span>Destroy original two objects after merge (triggers <code>~Order()</code>)</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="mergeOrdersModal">Cancel</button>
+          <button type="button" class="btn btn-amber glow-amber" id="confirmMergeBtn">⊕ Execute operator+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Test C++ Exceptions (try/catch) -->
+  <div class="modal-backdrop hidden" id="exceptionModal" role="dialog" aria-modal="true" aria-labelledby="exceptionModalTitle">
+    <div class="modal-card glass-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="exceptionModalTitle">⚡ C++ Exception Handling Lab <span class="mono-inline">try / catch</span></h3>
+          <p>Trigger real domain exceptions and watch them stream into the Live OOP Console.</p>
+        </div>
+        <button class="modal-close" data-close="exceptionModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="exception-grid">
+        <button class="exc-card" data-exc="OutOfStockException">
+          <strong class="mono">OutOfStockException</strong>
+          <span>Attempt to reserve 999 units of an SKU exceeding repository stock.</span>
+        </button>
+        <button class="exc-card" data-exc="InvalidOrderException">
+          <strong class="mono">InvalidOrderException</strong>
+          <span>Construct an order with negative base amount (<code>-₹500.00</code>).</span>
+        </button>
+        <button class="exc-card" data-exc="DuplicateOrderIdException">
+          <strong class="mono">DuplicateOrderIdException</strong>
+          <span>Insert an already existing Order ID into <code>Repository&lt;Order&gt;</code>.</span>
+        </button>
+        <button class="exc-card" data-exc="OrderNotFoundException">
+          <strong class="mono">OrderNotFoundException</strong>
+          <span>Query missing ID <code>#404404</code> via template <code>findById()</code>.</span>
+        </button>
+        <button class="exc-card" data-exc="FilePersistenceException">
+          <strong class="mono">FilePersistenceException</strong>
+          <span>Simulate unwritable CSV stream during <code>std::ofstream</code> flush.</span>
+        </button>
+        <button class="exc-card" data-exc="UnauthorizedActionException">
+          <strong class="mono">UnauthorizedActionException</strong>
+          <span>Simulate <code>Customer</code> attempting <code>Admin</code>-only deletion.</span>
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-close="exceptionModal">Close Lab</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Friend Audit Report -->
+  <div class="modal-backdrop hidden" id="auditModal" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle">
+    <div class="modal-card modal-wide glass-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="auditModalTitle">📄 Friend Function Security Audit Report</h3>
+          <p>Output generated via <code>friend void auditOrder(const Order&amp;)</code> inspecting private encapsulated members.</p>
+        </div>
+        <button class="modal-close" data-close="auditModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <pre class="audit-report mono" id="auditReportContent"></pre>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnCopyAudit">Copy Report</button>
+        <button type="button" class="btn btn-ghost" id="btnDownloadCsv">Export CSV</button>
+        <button type="button" class="btn btn-primary" data-close="auditModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Apply Discount (Function Overloading) -->
+  <div class="modal-backdrop hidden" id="discountModal" role="dialog" aria-modal="true" aria-labelledby="discountModalTitle">
+    <div class="modal-card glass-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="discountModalTitle">Apply Discount <span class="mono-inline">Function Overloading</span></h3>
+          <p id="discountTargetText">Target Order #—</p>
+        </div>
+        <button class="modal-close" data-close="discountModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="discountForm" class="modal-form">
+        <div class="overload-toggle">
+          <label class="radio-pill">
+            <input type="radio" name="discountOverload" value="percent" checked />
+            <span class="mono">applyDiscount(double percent)</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="discountOverload" value="flat" />
+            <span class="mono">applyDiscount(double flat, string code)</span>
+          </label>
+        </div>
+
+        <div id="discountPercentFields">
+          <label class="form-field">
+            <span>Discount Percentage (%)</span>
+            <input type="number" id="discountPercentInput" value="10" min="1" max="80" step="0.5" />
+          </label>
+        </div>
+
+        <div id="discountFlatFields" class="hidden">
+          <div class="form-row">
+            <label class="form-field">
+              <span>Flat Amount (₹)</span>
+              <input type="number" id="discountFlatInput" value="300" min="10" step="10" />
+            </label>
+            <label class="form-field">
+              <span>Promo Code</span>
+              <input type="text" id="discountCodeInput" value="AITR2026" maxlength="20" />
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="discountModal">Cancel</button>
+          <button type="submit" class="btn btn-primary glow-blue">Apply Overload</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
